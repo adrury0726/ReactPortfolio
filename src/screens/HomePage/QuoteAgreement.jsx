@@ -1,93 +1,81 @@
-import React, { useState, useContext } from "react";
-import { Box, Typography, IconButton } from "@mui/material";
-import ThumbUpIcon from "@mui/icons-material/ThumbUp";
-import ThumbDownIcon from "@mui/icons-material/ThumbDown";
+import React, { useState } from "react";
+
+import ThumbUpRoundedIcon from "@mui/icons-material/ThumbUpRounded";
+import ThumbDownRoundedIcon from "@mui/icons-material/ThumbDownRounded";
+
 import AnnoyedImg from "../../images/MichaelScottAnnoyed.webp";
 import HappyImg from "../../images/DwightHappy.webp";
-import { ThemeContext } from "./BackgroundThemes/ThemeContext";
+
+import "./Home.css";
 
 function QuoteAgreement() {
-  const { theme } = useContext(ThemeContext);
   const [like, setLike] = useState(null);
 
   const handleThumbsUp = () => {
-    setLike(like === "up" ? null : "up");
+    setLike((current) => (current === "up" ? null : "up"));
   };
 
   const handleThumbsDown = () => {
-    setLike(like === "down" ? null : "down");
+    setLike((current) => (current === "down" ? null : "down"));
   };
 
   return (
-    <Box sx={{ textAlign: "center", marginBottom: 2 }}>
-      <Typography
-        variant="h5"
-        sx={{
-          marginBottom: 1,
-          color: theme === "light" ? "#000" : "#00FF00",
-        }}
-      >
-        Do you agree with Malala Yousafzai?
-      </Typography>
-      <Box
-        sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}
-      >
-        <IconButton onClick={handleThumbsUp}>
-          <ThumbUpIcon
-            sx={{
-              color:
-                like === "up"
-                  ? "#00FFFF"
-                  : theme === "light"
-                  ? "#000"
-                  : "white",
-            }}
-          />
-        </IconButton>
-        <IconButton onClick={handleThumbsDown}>
-          <ThumbDownIcon
-            sx={{
-              color:
-                like === "down" ? "red" : theme === "light" ? "#000" : "white",
-            }}
-          />
-        </IconButton>
-        {like === "up" && (
-          <Typography
-            variant="h6"
-            sx={{ marginLeft: 1, fontSize: "26px", color: "#00FFFF" }}
-          >
-            Of Course I Do!
-          </Typography>
-        )}
-        {like === "down" && (
-          <Typography
-            variant="h6"
-            sx={{ marginLeft: 1, fontSize: "26px", color: "red" }}
-          >
-            Boooo No Way!
-          </Typography>
-        )}
-      </Box>
-      {like === "up" && (
-        <Box sx={{ marginTop: 2 }}>
+    <div className="quote-agreement">
+      <p className="quote-question">Do you agree with Malala?</p>
+
+      <div className="quote-actions">
+        <button
+          type="button"
+          className={`quote-action-button quote-action-up ${
+            like === "up" ? "selected" : ""
+          }`}
+          onClick={handleThumbsUp}
+          aria-label="Agree with quote"
+        >
+          <ThumbUpRoundedIcon />
+
+          <span>Absolutely</span>
+        </button>
+
+        <button
+          type="button"
+          className={`quote-action-button quote-action-down ${
+            like === "down" ? "selected" : ""
+          }`}
+          onClick={handleThumbsDown}
+          aria-label="Disagree with quote"
+        >
+          <ThumbDownRoundedIcon />
+
+          <span>Nope</span>
+        </button>
+      </div>
+
+      {like && (
+        <div className="quote-reaction">
           <img
-            src={HappyImg}
-            alt="Happy"
-            style={{ width: "100%", maxWidth: "400px", height: "auto" }}
+            src={like === "up" ? HappyImg : AnnoyedImg}
+            alt={
+              like === "up"
+                ? "Dwight happily approving"
+                : "Michael Scott looking disappointed"
+            }
           />
-        </Box>
+
+          <div className="quote-reaction-copy">
+            <span className="quote-reaction-label">
+              {like === "up" ? "CORRECT ANSWER" : "UH OH"}
+            </span>
+
+            <p>
+              {like === "up"
+                ? "Of course you do. Dwight approves."
+                : "Michael Scott would like to have a word with you."}
+            </p>
+          </div>
+        </div>
       )}
-      {like === "down" && (
-        <Box sx={{ marginTop: 2 }}>
-          <img
-            src={AnnoyedImg}
-            alt="Annoyed"
-            style={{ width: "100%", maxWidth: "400px", height: "auto" }}
-          />
-        </Box>
-      )}
-    </Box>
+    </div>
   );
 }
 

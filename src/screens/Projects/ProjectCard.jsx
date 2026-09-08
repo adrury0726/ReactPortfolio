@@ -1,122 +1,167 @@
-import React, { useContext } from "react";
-import {
-  Card,
-  CardContent,
-  CardActions,
-  Typography,
-  Button,
-} from "@mui/material";
+import React, { useState } from "react";
+
 import GitHubIcon from "@mui/icons-material/GitHub";
-import TypingText from "./TypingText";
-import { ThemeContext } from "../HomePage/BackgroundThemes/ThemeContext";
+import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
+import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
+import LockRoundedIcon from "@mui/icons-material/LockRounded";
 
-const ProjectCard = ({ title, description, githubLink, otherLink }) => {
-  const { theme } = useContext(ThemeContext);
+import "./Projects.css";
 
-  const titleColor =
-    theme === "light" ? "#007bff" : theme === "dark" ? "#bb86fc" : "#ff69b4";
+const ProjectCard = ({
+  title,
+  company,
+  category,
+  summary,
+  description,
+  tags = [],
+  githubLink,
+  otherLink,
+  index,
+  featured = false,
+  personal = false,
+}) => {
+  const [expanded, setExpanded] = useState(false);
 
-  const buttonColor =
-    theme === "light" ? "#007bff" : theme === "dark" ? "#bb86fc" : "#ff69b4";
+  const projectNumber = String(index || 1).padStart(2, "0");
 
-  const cardBackgroundColor =
-    theme === "light" ? "#ffffff" : theme === "dark" ? "#2d2d37" : "#1e1e1e";
-
-  const textColor =
-    theme === "light" ? "#000000" : "#ffffff";
+  const hasPublicLink = githubLink || otherLink;
 
   return (
-    <Card
-      className="project-card"
-      sx={{
-        width: 375,
-        height: 600,
-        margin: "1rem",
-        display: "flex",
-        flexDirection: "column",
-        backgroundColor: cardBackgroundColor,
-        color: textColor,
-      }}
+    <article
+      className={[
+        "portfolio-project-card",
+        featured ? "portfolio-project-card--featured" : "",
+        personal ? "portfolio-project-card--personal" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
-      {/* Title */}
-      <CardContent
-        sx={{
-          paddingBottom: "8px",
-          flexShrink: 0,
-        }}
-      >
-        <Typography
-          variant="h5"
-          component="div"
-          sx={{
-            color: titleColor,
-          }}
-        >
-          <TypingText text={title} speed={50} />
-        </Typography>
-      </CardContent>
+      <div className="project-card-top">
+        <span className="project-number">
+          {projectNumber}
+        </span>
 
-      {/* Scrollable Description */}
-      <CardContent
-        className="project-card-description"
-        sx={{
-          flex: 1,
-          overflowY: "auto",
-          paddingTop: "8px",
-          paddingRight: "16px",
-          minHeight: 0,
-        }}
-      >
-        <Typography
-          variant="body2"
-          sx={{
-            fontFamily: "'Roboto', sans-serif",
-            fontSize: "15px",
-            lineHeight: 1.6,
-            color: textColor,
-          }}
-        >
-          <TypingText text={description} speed={1} />
-        </Typography>
-      </CardContent>
+        {category && (
+          <span className="project-category">
+            {category}
+          </span>
+        )}
+      </div>
 
-      {/* Buttons */}
-      <CardActions
-        sx={{
-          flexShrink: 0,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          gap: "0.5rem",
-          padding: "16px",
-        }}
-      >
-        {otherLink && (
-          <Button
-            size="small"
-            sx={{ color: buttonColor }}
-            href={otherLink}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Click Here To Try it out!
-          </Button>
+      <div className="project-card-heading">
+        {company && (
+          <p className="project-company">
+            {company}
+          </p>
         )}
 
-        {githubLink && (
-          <Button
-            size="small"
-            sx={{ color: buttonColor }}
-            href={githubLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            startIcon={<GitHubIcon />}
+        <h3>
+          {title}
+        </h3>
+      </div>
+
+      {summary && (
+        <p className="project-summary">
+          {summary}
+        </p>
+      )}
+
+      {tags.length > 0 && (
+        <div className="project-tags">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="project-tag"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {description && (
+        <div
+          className={`project-details ${
+            expanded ? "project-details--expanded" : ""
+          }`}
+        >
+          <div
+            className="project-details-content"
+            dangerouslySetInnerHTML={{
+              __html: description,
+            }}
+          />
+        </div>
+      )}
+
+      <div className="project-card-actions">
+        {description && (
+          <button
+            type="button"
+            className="project-details-button"
+            onClick={() =>
+              setExpanded((current) => !current)
+            }
+            aria-expanded={expanded}
           >
-            View Project on GitHub
-          </Button>
+            <span>
+              {expanded
+                ? "Close details"
+                : "Read case study"}
+            </span>
+
+            <ExpandMoreRoundedIcon
+              className={`project-expand-icon ${
+                expanded
+                  ? "project-expand-icon--open"
+                  : ""
+              }`}
+            />
+          </button>
         )}
-      </CardActions>
-    </Card>
+
+        <div className="project-link-group">
+          {otherLink && (
+            <a
+              className="project-icon-link"
+              href={otherLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${title}`}
+              title="View live project"
+            >
+              <OpenInNewRoundedIcon />
+            </a>
+          )}
+
+          {githubLink && (
+            <a
+              className="project-icon-link"
+              href={githubLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${title} on GitHub`}
+              title="View GitHub repository"
+            >
+              <GitHubIcon />
+            </a>
+          )}
+
+          {!hasPublicLink && (
+            <span
+              className="project-private-indicator"
+              title="Production source code is private"
+            >
+              <LockRoundedIcon />
+
+              <span>
+                Private production project
+              </span>
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
   );
 };
 

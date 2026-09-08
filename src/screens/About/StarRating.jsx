@@ -1,17 +1,24 @@
-import React, { useState, useContext, useEffect } from "react";
-import { Box, Typography, Rating, Grid } from "@mui/material";
+import React, { useContext, useEffect, useState } from "react";
+
+import Rating from "@mui/material/Rating";
 import StarIcon from "@mui/icons-material/Star";
+
 import Cookies from "js-cookie";
+
 import { ThemeContext } from "../HomePage/BackgroundThemes/ThemeContext";
+
+import "./About.css";
 
 const StarRating = () => {
   const { theme } = useContext(ThemeContext);
+
   const [value, setValue] = useState(null);
 
   useEffect(() => {
     const savedRating = Cookies.get(`rating-${theme}`);
+
     if (savedRating) {
-      setValue(parseInt(savedRating));
+      setValue(Number(savedRating));
     } else {
       setValue(null);
     }
@@ -19,78 +26,70 @@ const StarRating = () => {
 
   const handleRatingChange = (event, newValue) => {
     setValue(newValue);
-    //Setting sameSIte to 'LAX' to remove cookie warnings since we're not sending cookies to third parties.
-    Cookies.set(`rating-${theme}`, newValue, { expires: 365, sameSite: "LAX" });
-  };
 
-  const getRatingText = (rating) => {
-    switch (rating) {
-      case 1:
-        return "I don't like it very much";
-      case 2:
-        return "It's cool, but I would prefer another color theme";
-      case 3:
-        return "It's not the best, but also not the worst.";
-      case 4:
-        return "I like it a lot, but I'd change some things";
-      case 5:
-        return "I've never seen anything like it!";
-      default:
-        return "";
+    if (newValue) {
+      Cookies.set(`rating-${theme}`, newValue, {
+        expires: 365,
+        sameSite: "LAX",
+      });
     }
   };
 
-  const ratingTextColor =
-    theme === "light" && value > 0
-      ? "#4169e1"
-      : theme === "dark"
-      ? "#ff69b4"
-      : "#ff4081";
-  const ratingTextSize = theme === "light" ? "1.8rem" : "1rem";
+  const getRatingText = () => {
+    switch (value) {
+      case 1:
+        return "Okay... we'll pretend I didn't see that.";
+
+      case 2:
+        return "Fair enough. Maybe one of the other modes is more your style.";
+
+      case 3:
+        return "Respectable. Right down the middle.";
+
+      case 4:
+        return "I'll take it.";
+
+      case 5:
+        return "Excellent choice. Clearly you have great taste.";
+
+      default:
+        return "Pick a rating and I'll remember it for this background mode.";
+    }
+  };
 
   return (
-    <Grid container justifyContent={{ xs: "center", md: "flex-start" }}>
-      <Grid item xs={12} md={6}>
-        <Box
-          sx={{
-            position: "relative",
-            backgroundColor: theme === "light" ? "#a5a5a7" : "#1e1e1e",
-            color: "#ff4081",
-            padding: 2,
-            borderRadius: 1,
-            zIndex: 1000,
-            marginTop: { xs: "80px", sm: "100px" },
-            marginLeft: { xs: "auto", md: 0 },
-            marginRight: { xs: "auto", md: 0 },
-          }}
-        >
-          <Typography variant="h5" gutterBottom>
-            Out of 5 stars, how much do you like this color theme?
-          </Typography>
-          <Box sx={{ display: "flex", alignItems: "center" }}>
-            <Rating
-              name="galaxy-colors-rating"
-              value={value}
-              onChange={handleRatingChange}
-              size="medium"
-              emptyIcon={
-                <StarIcon style={{ color: "white" }} fontSize="inherit" />
-              }
-            />
-            <Typography
-              variant="body1"
-              sx={{
-                marginLeft: 2,
-                color: ratingTextColor,
-                fontSize: ratingTextSize,
+    <div className="theme-rating-card">
+      <div className="theme-rating-copy">
+        <p className="about-eyebrow">ONE LAST THING</p>
+
+        <h2>How's the {theme} background?</h2>
+
+        <p>
+          Since you're already here, rate this mode. Your choice is stored so
+          the site remembers what you thought the next time you visit.
+        </p>
+      </div>
+
+      <div className="theme-rating-control">
+        <Rating
+          name={`theme-rating-${theme}`}
+          value={value}
+          onChange={handleRatingChange}
+          size="large"
+          emptyIcon={
+            <StarIcon
+              fontSize="inherit"
+              style={{
+                opacity: 0.45,
+                color: "currentColor",
               }}
-            >
-              {getRatingText(value)}
-            </Typography>
-          </Box>
-        </Box>
-      </Grid>
-    </Grid>
+            />
+          }
+        />
+
+        <p className="theme-rating-response">{getRatingText()}</p>
+      </div>
+    </div>
   );
 };
 

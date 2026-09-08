@@ -1,15 +1,10 @@
-import React, { useContext } from "react";
-import {
-  Box,
-  Typography,
-  Card,
-  CardContent,
-  Grid,
-  Divider,
-} from "@mui/material";
-import WorkIcon from "@mui/icons-material/Work";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-import { ThemeContext } from "../HomePage/BackgroundThemes/ThemeContext";
+import React, { useState } from "react";
+
+import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
+import BusinessCenterRoundedIcon from "@mui/icons-material/BusinessCenterRounded";
+import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
+
+import "./Resume.css";
 
 const experiences = [
 
@@ -99,96 +94,91 @@ const experiences = [
 ];
 
 const ProfessionalExperience = () => {
-  const { theme } = useContext(ThemeContext);
+  const [expandedItems, setExpandedItems] = useState({
+    0: true,
+  });
 
-  const cardBackgroundColor =
-    theme === "light"
-      ? "rgba(255, 255, 255, 0.5)"
-      : theme === "dark"
-      ? "#2d2d37"
-      : "#1e1e1e";
-  const textColor = theme === "light" ? "black" : "white";
-  const iconColor =
-    theme === "light" ? "#007bff" : theme === "dark" ? "#FFD700" : "#ff4081";
-  const titleColor = theme === "light" ? "black" : "#ff4081";
+  const toggleExperience = (index) => {
+    setExpandedItems((current) => ({
+      ...current,
+      [index]: !current[index],
+    }));
+  };
 
   return (
-    <Box sx={{ color: textColor, padding: "50px" }}>
-      <Typography
-        className="header"
-        gutterBottom
-        sx={{ textAlign: "center", fontSize: "50px", fontWeight: "bold" }}
-      >
-        Professional Experience
-      </Typography>
-      <Grid container spacing={4}>
-        {experiences.map((exp, index) => (
-          <Grid item xs={12} key={index}>
-            <Card
-              sx={{
-                backgroundColor: cardBackgroundColor,
-                color: textColor,
-                fontWeight: "bold",
-                borderRadius: 2,
-                boxShadow: 3,
-              }}
+    <div className="resume-experience-list">
+      {experiences.map((experience, index) => {
+        const expanded = Boolean(expandedItems[index]);
+
+        return (
+          <article
+            className={`resume-experience-card ${
+              expanded ? "resume-experience-card--expanded" : ""
+            }`}
+            key={`${experience.title}-${index}`}
+          >
+            <button
+              type="button"
+              className="resume-experience-header"
+              onClick={() => toggleExperience(index)}
+              aria-expanded={expanded}
             >
-              <CardContent>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    marginBottom: 2,
-                  }}
-                >
-                  <WorkIcon sx={{ marginRight: 2, color: iconColor }} />
-                  <Typography
-                    variant="h5"
-                    sx={{ fontWeight: "bold", color: titleColor }}
-                  >
-                    {exp.title}
-                  </Typography>
-                </Box>
-                <Typography variant="subtitle1" sx={{ marginBottom: 2 }}>
-                  {exp.date}
-                </Typography>
-                {exp.description && (
-                  <Typography variant="body1" sx={{ marginBottom: 2 }}>
-                    {exp.description}
-                  </Typography>
+              <div className="resume-experience-icon">
+                <BusinessCenterRoundedIcon />
+              </div>
+
+              <div className="resume-experience-heading">
+                <span className="resume-experience-date">
+                  {experience.date}
+                </span>
+
+                <h3>{experience.title}</h3>
+              </div>
+
+              <ExpandMoreRoundedIcon
+                className={`resume-experience-expand ${
+                  expanded
+                    ? "resume-experience-expand--open"
+                    : ""
+                }`}
+              />
+            </button>
+
+            <div
+              className={`resume-experience-details ${
+                expanded
+                  ? "resume-experience-details--open"
+                  : ""
+              }`}
+            >
+              <div className="resume-experience-content">
+                {experience.description && (
+                  <p className="resume-experience-description">
+                    {experience.description.trim()}
+                  </p>
                 )}
-                {exp.tasksTitle && (
-                  <Typography
-                    variant="h6"
-                    sx={{ marginBottom: 2, color: titleColor }}
-                  >
-                    {exp.tasksTitle}
-                  </Typography>
+
+                {experience.tasksTitle && (
+                  <h4>{experience.tasksTitle}</h4>
                 )}
-                <Divider sx={{ marginBottom: 2 }} />
-                <ul style={{ listStyleType: "none", paddingLeft: 0 }}>
-                  {exp.tasks.map((task, idx) => (
-                    <li
-                      key={idx}
-                      style={{
-                        display: "flex",
-                        alignItems: "flex-start",
-                        marginBottom: 1,
-                      }}
-                    >
-                      <CheckCircleOutlineIcon
-                        sx={{ marginRight: 1, color: iconColor }}
-                      />
-                      <Typography variant="body1">{task}</Typography>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          </Grid>
-        ))}
-      </Grid>
-    </Box>
+
+                {experience.tasks?.length > 0 && (
+                  <ul className="resume-task-list">
+                    {experience.tasks.map((task, taskIndex) => (
+                      <li key={taskIndex}>
+                        <CheckCircleOutlineRoundedIcon />
+
+                        <span>{task}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
   );
 };
 

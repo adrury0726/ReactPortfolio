@@ -1,24 +1,58 @@
-import React, { useState, useEffect } from "react";
+import React, {
+  useEffect,
+  useState,
+} from "react";
 
-const TypingTextComponent = ({ text, speed }) => {
-  const [displayedText, setDisplayedText] = useState("");
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    if (currentIndex < text.length) {
-      const typingInterval = setInterval(() => {
-        setCurrentIndex((prevIndex) => prevIndex + 1);
-      }, speed);
-
-      return () => clearInterval(typingInterval);
-    }
-  }, [currentIndex, text, speed]);
+const TypingText = ({
+  text,
+  speed = 40,
+  startDelay = 300,
+}) => {
+  const [displayedText, setDisplayedText] =
+    useState("");
 
   useEffect(() => {
-    setDisplayedText(text.substring(0, currentIndex));
-  }, [currentIndex, text]);
+    let currentIndex = 0;
 
-  return <span dangerouslySetInnerHTML={{ __html: displayedText }} />;
+    let typingTimeout = null;
+
+    const startTypingTimeout = setTimeout(() => {
+      const typeCharacter = () => {
+        currentIndex += 1;
+
+        setDisplayedText(
+          text.substring(0, currentIndex)
+        );
+
+        if (currentIndex < text.length) {
+          typingTimeout = setTimeout(
+            typeCharacter,
+            speed
+          );
+        }
+      };
+
+      typeCharacter();
+    }, startDelay);
+
+    return () => {
+      clearTimeout(startTypingTimeout);
+
+      if (typingTimeout) {
+        clearTimeout(typingTimeout);
+      }
+    };
+  }, [
+    text,
+    speed,
+    startDelay,
+  ]);
+
+  return (
+    <span>
+      {displayedText}
+    </span>
+  );
 };
 
-export default TypingTextComponent;
+export default TypingText;

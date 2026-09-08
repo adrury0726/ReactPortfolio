@@ -1,0 +1,732 @@
+/* =========================================================
+   ABOUT PAGE
+   ========================================================= */
+
+.about-page {
+  --about-card: rgba(255, 255, 255, 0.08);
+  --about-card-strong: rgba(20, 20, 28, 0.94);
+
+  --about-text: #ffffff;
+  --about-muted: rgba(255, 255, 255, 0.72);
+
+  --about-border: rgba(255, 255, 255, 0.14);
+
+  --about-accent: #bb86fc;
+  --about-accent-soft: rgba(187, 134, 252, 0.13);
+
+  width: 100%;
+
+  color: var(--about-text);
+}
+
+.about-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   THEMES
+   ========================================================= */
+
+.about-page--light {
+  --about-card: rgba(255, 255, 255, 0.9);
+  --about-card-strong: rgba(255, 255, 255, 0.97);
+
+  --about-text: #111827;
+  --about-muted: #4b5563;
+
+  --about-border: rgba(15, 23, 42, 0.12);
+
+  --about-accent: #2563eb;
+  --about-accent-soft: rgba(37, 99, 235, 0.1);
+}
+
+.about-page--dark {
+  --about-card: rgba(19, 19, 25, 0.94);
+  --about-card-strong: rgba(20, 20, 28, 0.98);
+
+  --about-text: #f8fafc;
+  --about-muted: #b7bec9;
+
+  --about-border: rgba(255, 255, 255, 0.1);
+
+  --about-accent: #bb86fc;
+  --about-accent-soft: rgba(187, 134, 252, 0.14);
+}
+
+.about-page--galaxy {
+  --about-card: rgba(12, 12, 30, 0.91);
+  --about-card-strong: rgba(10, 10, 28, 0.97);
+
+  --about-text: #ffffff;
+  --about-muted: rgba(255, 255, 255, 0.74);
+
+  --about-border: rgba(255, 255, 255, 0.14);
+
+  --about-accent: #ff69b4;
+  --about-accent-soft: rgba(255, 105, 180, 0.13);
+}
+
+/* =========================================================
+   GENERAL
+   ========================================================= */
+
+.about-section {
+  width: 100%;
+
+  padding: 80px 24px;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1240px;
+
+  margin: 0 auto;
+}
+
+.about-eyebrow {
+  margin: 0 0 10px;
+
+  color: var(--about-accent);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+}
+
+.about-section-heading {
+  max-width: 760px;
+
+  margin-bottom: 32px;
+}
+
+.about-section-heading h2 {
+  margin: 0 0 14px;
+
+  color: var(--about-text);
+
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.12;
+
+  letter-spacing: -0.04em;
+}
+
+.about-section-heading > p:not(.about-eyebrow) {
+  margin: 0;
+
+  color: var(--about-muted);
+
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.about-hero-section {
+  padding-top: 90px;
+}
+
+.about-hero-card {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+
+  gap: 70px;
+
+  align-items: center;
+
+  padding: 64px;
+
+  border: 1px solid var(--about-border);
+  border-radius: 30px;
+
+  background: var(--about-card);
+
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.2);
+
+  position: relative;
+  overflow: hidden;
+}
+
+.about-hero-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 260px;
+  height: 260px;
+
+  right: -120px;
+  bottom: -150px;
+
+  border-radius: 50%;
+
+  background: var(--about-accent);
+
+  opacity: 0.06;
+
+  pointer-events: none;
+}
+
+.about-hero-copy {
+  position: relative;
+
+  z-index: 2;
+}
+
+.about-hero-copy h1 {
+  margin: 0 0 26px;
+
+  color: var(--about-text);
+
+  font-size: clamp(3.4rem, 7vw, 6rem);
+  line-height: 0.96;
+
+  letter-spacing: -0.055em;
+}
+
+.about-hero-lead {
+  max-width: 700px;
+
+  margin: 0 0 20px;
+
+  color: var(--about-text);
+
+  font-size: 20px;
+  line-height: 1.65;
+
+  font-weight: 500;
+}
+
+.about-hero-description {
+  max-width: 700px;
+
+  margin: 0 0 17px;
+
+  color: var(--about-muted);
+
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.about-button-group {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 32px;
+}
+
+.about-button {
+  min-height: 48px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 22px;
+
+  border-radius: 12px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.about-button:hover {
+  transform: translateY(-2px);
+}
+
+.about-button-primary {
+  border: 1px solid var(--about-accent);
+
+  background: var(--about-accent);
+
+  color: #ffffff;
+}
+
+.about-button-secondary {
+  border: 1px solid var(--about-border);
+
+  background: transparent;
+
+  color: var(--about-text);
+}
+
+.about-button-secondary:hover {
+  border-color: var(--about-accent);
+
+  background: var(--about-accent-soft);
+}
+
+/* =========================================================
+   HERO STATS
+   ========================================================= */
+
+.about-hero-stats {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.about-stat-card {
+  min-height: 180px;
+
+  padding: 22px;
+
+  border: 1px solid var(--about-border);
+  border-radius: 16px;
+
+  background: var(--about-card-strong);
+}
+
+.about-stat-number {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--about-accent);
+
+  font-size: 21px;
+  font-weight: 800;
+
+  letter-spacing: -0.03em;
+}
+
+.about-stat-label {
+  display: block;
+
+  margin-bottom: 14px;
+
+  color: var(--about-text);
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.about-stat-card p {
+  margin: 0;
+
+  color: var(--about-muted);
+
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   ENGINEERING VALUES
+   ========================================================= */
+
+.about-values-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.about-value-card {
+  min-height: 245px;
+
+  padding: 28px;
+
+  border: 1px solid var(--about-border);
+  border-radius: 18px;
+
+  background: var(--about-card);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.about-value-card:hover {
+  transform: translateY(-4px);
+
+  border-color: var(--about-accent);
+}
+
+.about-card-number {
+  display: block;
+
+  margin-bottom: 38px;
+
+  color: var(--about-accent);
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.about-value-card h3 {
+  margin: 0 0 12px;
+
+  color: var(--about-text) !important;
+
+  font-size: 20px;
+}
+
+.about-value-card p {
+  margin: 0;
+
+  color: var(--about-muted);
+
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* =========================================================
+   EXISTING ACCORDION COMPONENTS
+   ========================================================= */
+
+/*
+   These rules intentionally override the older accordion
+   styling without forcing us to rewrite every piece of
+   About content at once.
+*/
+
+.about-page .accordion-custom {
+  width: 100%;
+
+  margin-bottom: 14px !important;
+
+  border: 1px solid var(--about-border) !important;
+  border-radius: 16px !important;
+
+  background: var(--about-card) !important;
+
+  color: var(--about-text) !important;
+
+  box-shadow: none !important;
+
+  overflow: hidden;
+}
+
+.about-page .accordion-custom::before {
+  display: none !important;
+}
+
+.about-page .accordion-custom .MuiAccordionSummary-root {
+  min-height: 70px;
+
+  padding: 0 24px;
+
+  background: transparent;
+}
+
+.about-page .accordion-custom .MuiAccordionSummary-root:hover {
+  background: var(--about-accent-soft);
+}
+
+.about-page .accordion-custom .MuiAccordionSummary-content {
+  margin: 18px 0;
+}
+
+.about-page .accordion-custom .MuiAccordionSummary-content h4 {
+  margin: 0;
+
+  color: var(--about-text) !important;
+
+  font-size: 19px !important;
+  font-weight: 700 !important;
+}
+
+.about-page .accordion-custom .MuiAccordionDetails-root {
+  padding: 10px 26px 30px;
+
+  color: var(--about-text);
+}
+
+.about-page .accordion-custom .MuiSvgIcon-root {
+  color: var(--about-text) !important;
+}
+
+.about-page .accordion-custom p,
+.about-page .accordion-custom li {
+  color: var(--about-muted);
+}
+
+/* =========================================================
+   RATING
+   ========================================================= */
+
+.about-rating-section {
+  padding-top: 30px;
+  padding-bottom: 120px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .about-hero-card {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+  }
+
+  .about-hero-copy {
+    max-width: 800px;
+  }
+
+  .about-hero-stats {
+    max-width: 800px;
+  }
+
+  .about-values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-value-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .about-section {
+    padding: 55px 16px;
+  }
+
+  .about-hero-section {
+    padding-top: 45px;
+  }
+
+  .about-hero-card {
+    padding: 34px 22px;
+
+    border-radius: 22px;
+  }
+
+  .about-hero-copy h1 {
+    font-size: clamp(3rem, 15vw, 4.4rem);
+  }
+
+  .about-hero-lead {
+    font-size: 18px;
+  }
+
+  .about-hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .about-stat-card {
+    min-height: auto;
+  }
+
+  .about-button-group {
+    width: 100%;
+  }
+
+  .about-button {
+    flex: 1 1 150px;
+  }
+
+  .about-page .accordion-custom .MuiAccordionSummary-root {
+    padding: 0 18px;
+  }
+
+  .about-page .accordion-custom .MuiAccordionDetails-root {
+    padding: 8px 18px 24px;
+  }
+}
+
+/* =========================================================
+   TECHNOLOGY GRID
+   ========================================================= */
+
+.technology-grid {
+  display: grid;
+
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.technology-card {
+  min-height: 145px;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  padding: 20px;
+
+  border: 1px solid var(--about-border);
+  border-radius: 16px;
+
+  background: var(--about-card);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.technology-card:hover {
+  transform: translateY(-4px);
+
+  border-color: var(--about-accent);
+}
+
+.technology-icon {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 22px;
+
+  padding: 7px;
+
+  border-radius: 11px;
+
+  background: #ffffff;
+}
+
+.technology-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.technology-copy h3 {
+  margin: 0 0 3px;
+
+  color: var(--about-text) !important;
+
+  font-size: 16px;
+}
+
+.technology-copy span {
+  color: var(--about-muted);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 1050px) {
+  .technology-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .technology-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 400px) {
+  .technology-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   THEME RATING
+   ========================================================= */
+
+.theme-rating-card {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) auto;
+
+  gap: 50px;
+
+  align-items: center;
+
+  padding: 42px;
+
+  border: 1px solid var(--about-border);
+  border-radius: 22px;
+
+  background: var(--about-card);
+}
+
+.theme-rating-copy {
+  max-width: 680px;
+}
+
+.theme-rating-copy h2 {
+  margin: 0 0 12px;
+
+  color: var(--about-text);
+
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+
+  letter-spacing: -0.035em;
+}
+
+.theme-rating-copy > p:not(.about-eyebrow) {
+  margin: 0;
+
+  color: var(--about-muted);
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.theme-rating-control {
+  min-width: 300px;
+
+  padding: 22px;
+
+  border: 1px solid var(--about-border);
+  border-radius: 15px;
+
+  background: var(--about-card-strong);
+
+  text-align: center;
+}
+
+.theme-rating-control .MuiRating-root {
+  color: var(--about-accent);
+}
+
+.theme-rating-response {
+  margin: 10px 0 0;
+
+  color: var(--about-muted);
+
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .theme-rating-card {
+    grid-template-columns: 1fr;
+
+    gap: 28px;
+
+    padding: 30px 22px;
+  }
+
+  .theme-rating-control {
+    width: 100%;
+    min-width: 0;
+  }
+}

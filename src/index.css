@@ -99,13 +99,36 @@ footer {
 
 .custom-cursor {
   position: fixed;
+
+  top: 0;
+  left: 0;
+
   width: 60px;
   height: 60px;
-  background-color: rgba(255, 255, 255, 0.5);
+
   border-radius: 50%;
+
+  background-color: rgba(255, 255, 255, 0.5);
+
   pointer-events: none;
-  transform: translate(-50%, -50%);
+
   z-index: 9999;
+
+  /*
+   * Important:
+   * Tell the browser this element will constantly move.
+   */
+  will-change: transform;
+
+  /*
+   * Force its own compositor layer.
+   */
+  backface-visibility: hidden;
+
+  /*
+   * Don't animate transform here.
+   * requestAnimationFrame handles it.
+   */
   transition: background-color 0.3s ease;
 }
 

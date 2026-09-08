@@ -1,80 +1,92 @@
-import React, { useContext } from "react";
-import { Grid, Typography, Box } from "@mui/material";
+import React from "react";
+import { Link } from "react-router-dom";
+
 import AboutMe from "../../images/WebIntroduction.mp4";
 import Thumbnail from "../../images/IntroThumbnail.jpg";
-import { ThemeContext } from "./BackgroundThemes/ThemeContext";
+
+import "./Home.css";
 
 function ProfilePicture() {
-  const { theme } = useContext(ThemeContext);
-
   return (
-    <Box sx={{ flexGrow: 1, padding: 2, marginTop: 25 }}>
-      <Grid container spacing={2} alignItems="center" justifyContent="center">
-        <Grid item xs={12} md={6}>
-          <Typography
-  variant="h6"
-  sx={{
-    fontFamily: "Arial",
-    fontSize: "25px",
-    backgroundColor: theme === "light" ? "white" : "#1e1e1e",
-    color: theme === "light" ? "#000" : "pink",
-    textAlign: "left",
-    maxWidth: "600px",
-    mx: "auto",
-    padding: 1,
-  }}
->
-  I'm Aaron Drury, a Founding Software Engineer with experience building
-  production financial technology from the ground up. My work spans full-stack
-  software development, cloud architecture, database engineering, DevOps,
-  third-party integrations, financial automation, and production infrastructure.
-  
-  <br />
-  <br />
+    <div className="home-content-container">
+      <div className="hero-card">
+        <div className="hero-copy">
+          <div className="hero-status">
+            <span className="hero-status-dot"></span>
+            Software Engineer
+          </div>
 
-  At Stellify Capital, I helped take the company from initial technology
-  planning to a fully operational financing platform processing live business
-  within approximately three months. Since then, I've continued designing and
-  developing systems across the entire technology stack, from customer-facing
-  applications and C#/.NET services to SQL Server architecture, Microsoft Azure
-  infrastructure, CI/CD pipelines, credit decisioning systems, financial
-  integrations, and automated business processes.
+          <p className="hero-eyebrow">HELLO, MY NAME IS</p>
 
-  <br />
-  <br />
+          <h1 className="hero-name">Aaron Drury</h1>
 
-  I enjoy solving complex problems and taking ownership of systems from initial
-  design through development, deployment, and production support. I'm especially
-  interested in opportunities where I can combine software engineering with
-  architecture and technical ownership to build reliable systems that solve
-  meaningful business problems.
+          <h2 className="hero-title">Founding Software Engineer</h2>
 
-  <br />
-  <br />
+          <p className="hero-description">
+            I build production software across the full stack—from React and
+            .NET applications to SQL Server architecture, Azure infrastructure,
+            CI/CD, financial integrations, and business automation.
+          </p>
 
-  I graduated Cum Laude from Colorado Technical University with a Bachelor's
-  degree in Information Technology and a 3.6 GPA.
-</Typography>
-        </Grid>
+          <p className="hero-description hero-description-secondary">
+            I enjoy taking complex problems from initial design all the way
+            through development, deployment, and production support.
+          </p>
 
-        <Grid item xs={12} md={6}>
-          <Box
-            sx={{
-              width: "100%",
-              maxWidth: "400px",
-              margin: "auto",
-            }}
-          >
-            <video
-              src={AboutMe}
-              controls
-              poster={Thumbnail}
-              style={{ width: "100%", height: "auto" }}
-            />
-          </Box>
-        </Grid>
-      </Grid>
-    </Box>
+          <div className="home-button-group">
+            <Link to="/projects" className="home-button home-button-primary">
+              View My Work
+            </Link>
+
+            <Link to="/resume" className="home-button home-button-secondary">
+              View Résumé
+            </Link>
+          </div>
+
+          <div className="hero-tech-list">
+            <span>React</span>
+            <span>.NET</span>
+            <span>SQL Server</span>
+            <span>Azure</span>
+            <span>CI/CD</span>
+          </div>
+        </div>
+
+        <div className="hero-media">
+          <div className="video-card">
+            <div className="video-card-header">
+              <div>
+                <span className="video-card-eyebrow">INTRODUCTION</span>
+                <h3>Meet the developer</h3>
+              </div>
+
+              <span className="video-duration-label">VIDEO</span>
+            </div>
+
+            <div className="video-wrapper">
+              <video
+                src={AboutMe}
+                controls
+                poster={Thumbnail}
+                preload="metadata"
+              >
+                Your browser does not support the video tag.
+              </video>
+            </div>
+
+            <div className="video-card-footer">
+              <span className="video-footer-dot"></span>
+              A short introduction to who I am and how I approach software.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="hero-scroll-indicator">
+        <span>Explore</span>
+        <div className="hero-scroll-line"></div>
+      </div>
+    </div>
   );
 }
 
